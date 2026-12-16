@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spasht"
+version = "1.0.0"
+description = "Clearer speech from faint audio and video recordings: classical DSP plus a small AI denoiser, with Marathi and English transcripts. All on the CPU."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Arya Mulay" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "noisereduce>=3.0",
+    "onnxruntime>=1.18",
+    "sherpa-onnx>=2.0",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+transcribe = [
+    "onnx-asr[cpu,hub]>=0.13",
+    "huggingface_hub>=0.30",
+    "transformers>=4.50",
+    "torch>=2.6",
+    "sentencepiece>=0.2",
+]
+dev = ["pytest>=8"]
+
+[project.scripts]
+spasht = "spasht.cli:main"
+
+[tool.setuptools]
+packages = ["spasht"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

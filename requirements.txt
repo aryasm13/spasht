@@ -1,0 +1,8 @@
+# for the web app (Streamlit Community Cloud); the transcriber needs: pip install -e ".[transcribe]"
+streamlit>=1.40
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+noisereduce>=3.0
+onnxruntime>=1.18
+sherpa-onnx>=2.0

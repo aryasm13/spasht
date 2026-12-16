@@ -1,0 +1,20 @@
+# recordings and everything made from them stay on my laptop
+*.mov
+*.MOV
+*.mp4
+*.m4a
+*.mp3
+*.wav
+*.srt
+outputs/
+recordings/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
